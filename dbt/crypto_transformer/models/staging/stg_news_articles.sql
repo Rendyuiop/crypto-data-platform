@@ -1,0 +1,1 @@
+SELECT * FROM {{ source('public_data', 'silver_news_articles') }}

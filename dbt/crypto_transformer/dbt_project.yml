@@ -1,0 +1,28 @@
+# Nama project harus lowercase dan menggunakan underscore
+name: 'crypto_transformer'
+version: '1.0.0'
+
+# Menghubungkan ke profile yang kita buat di dbt init tadi
+profile: 'crypto_transformer'
+
+# Lokasi folder project
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# CONFIGURATION MODELS
+models:
+  crypto_transformer:
+    # Semua file di models/staging/ akan jadi VIEW (efisiensi storage)
+    staging:
+      +materialized: view
+    
+    # Semua model lainnya (seperti fact_crypto_prices) akan jadi TABLE (kecepatan akses)
+    +materialized: table

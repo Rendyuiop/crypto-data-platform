@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: public_data
+    database: crypto_warehouse
+    schema: public
+    tables:
+      - name: silver_crypto_prices    # Ganti dari stg_ ke silver_
+      - name: silver_exchange_rates  # Ganti dari stg_ ke silver_
+      - name: silver_news_articles    # Ganti dari stg_ ke silver_

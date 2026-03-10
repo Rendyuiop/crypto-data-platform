@@ -1,0 +1,220 @@
+services:
+  # --- DATABASE (Data Warehouse) ---
+  postgres:
+    image: postgres:15-alpine
+    container_name: warehouse_db
+    restart: always
+    environment:
+      POSTGRES_USER: rendy
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: crypto_warehouse
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - crypto-network
+
+  # --- STREAMING (Kafka Stack) ---
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - crypto-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka_broker
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka_broker:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    depends_on:
+      - zookeeper
+    networks:
+      - crypto-network
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka_ui
+    ports:
+      - "8081:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka_broker:29092
+      # FIX: Agar Kafka UI sadar ia di subpath /kafka
+      - SERVER_SERVLET_CONTEXT_PATH=/kafka
+    depends_on:
+      - kafka
+    networks:
+      - crypto-network
+
+  # --- DATA LAKE (MinIO) ---
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: minio_storage
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=password123
+      # FIX: Agar MinIO Browser tahu alamat akses utamanya
+      - MINIO_BROWSER_REDIRECT_URL=http://localhost/minio
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - crypto-network
+
+  # --- PROCESSING (Apache Spark) ---
+  spark-master:
+    image: apache/spark:3.5.0
+    container_name: spark_master
+    user: root
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8082:8080"
+      - "7077:7077"
+    volumes:
+      - ./processing:/opt/spark/jobs
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    networks:
+      - crypto-network
+    
+  spark-worker:
+    image: apache/spark:3.5.0
+    container_name: spark_worker
+    user: root
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=1
+    depends_on:
+      - spark-master
+    volumes:
+      - ./processing:/opt/spark/jobs
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    networks:
+      - crypto-network
+
+  # --- ORCHESTRATION (Airflow) ---
+  airflow:
+    image: apache/airflow:2.7.1
+    container_name: airflow_app
+    restart: always
+    user: "50000:0"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://rendy:password123@warehouse_db:5432/crypto_warehouse
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - DOCKER_API_VERSION=1.44
+      # FIX: Agar Airflow sadar ia di subpath /airflow
+      - AIRFLOW__WEBSERVER__BASE_URL=http://localhost/airflow
+    volumes:
+      - ../airflow/dags:/opt/airflow/dags
+      - ../airflow/logs:/opt/airflow/logs
+      - ../ingestion:/opt/airflow/ingestion
+      - ../storage:/opt/airflow/storage
+      - ../dbt:/opt/airflow/dbt
+      - ./processing:/opt/airflow/spark_jobs
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "pip install --no-cache-dir boto3 pandas confluent_kafka psycopg2-binary dbt-postgres requests pyarrow fastparquet && 
+               airflow standalone"
+    depends_on:
+      - postgres
+      - spark-master
+    networks:
+      - crypto-network
+
+
+  # --- INGESTION WORKERS ---
+  crypto_worker:
+    image: python:3.9-slim
+    container_name: worker_crypto
+    restart: always
+    volumes:
+      - ../:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir confluent_kafka boto3 pandas requests pyarrow fastparquet && 
+             sleep 20 && 
+             (python3 -u ingestion/crypto_api/producer.py & 
+              python3 -u storage/minio_consumer/crypto/crypto_consumer.py)"
+    depends_on:
+      - kafka
+      - minio
+    networks:
+      - crypto-network
+
+  exchange_worker:
+    image: python:3.9-slim
+    container_name: worker_exchange
+    restart: always
+    volumes:
+      - ../:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir confluent_kafka boto3 pandas requests pyarrow fastparquet && 
+             sleep 20 && 
+             (python3 -u ingestion/exchange_api/producer.py & 
+              python3 -u storage/minio_consumer/exchange/exchange_consumer.py)"
+    depends_on:
+      - kafka
+      - minio
+    networks:
+      - crypto-network
+
+  news_worker:
+    image: python:3.9-slim
+    container_name: worker_news
+    restart: always
+    volumes:
+      - ../:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir confluent_kafka boto3 pandas requests pyarrow fastparquet && 
+             sleep 20 && 
+             (python3 -u ingestion/news_api/producer.py & 
+              python3 -u storage/minio_consumer/news/news_consumer.py)"
+    depends_on:
+      - kafka
+      - minio
+    networks:
+      - crypto-network
+    
+  # --- GATEWAY (Nginx) ---
+  nginx:
+    image: nginx:alpine
+    container_name: gateway_proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    networks:
+      - crypto-network
+    depends_on:
+      - airflow
+      - kafka-ui
+      - spark-master
+
+networks:
+  crypto-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  minio_data:

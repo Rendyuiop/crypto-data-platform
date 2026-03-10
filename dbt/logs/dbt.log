@@ -1,0 +1,31 @@
+[0m20:25:16.440314 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105000590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063c79d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063c7890>]}
+
+
+============================== 20:25:16.443550 | 506e79ab-c6cf-4f3e-bc12-8acc2035f677 ==============================
+[0m20:25:16.443550 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:25:16.443848 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'debug': 'False', 'log_cache_events': 'False', 'partial_parse': 'True', 'indirect_selection': 'eager', 'log_format': 'default', 'version_check': 'True', 'no_print': 'None', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt init crypto_transformer', 'use_colors': 'True', 'log_path': 'logs', 'printer_width': '80', 'profiles_dir': '/Users/rendyuiop/.dbt', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'use_experimental_parser': 'False', 'introspect': 'True', 'empty': 'None', 'write_json': 'True', 'cache_selected_only': 'False', 'quiet': 'False'}
+[0m20:25:16.451172 [info ] [MainThread]: Creating dbt configuration folder at /Users/rendyuiop/.dbt
+[0m20:25:16.451984 [debug] [MainThread]: Starter project path: /Users/rendyuiop/Documents/crypto-data-platform/dbt/dbt-env/lib/python3.13/site-packages/dbt/include/starter_project
+[0m20:25:16.455004 [info ] [MainThread]: 
+Your new dbt project "crypto_transformer" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m20:25:16.455254 [info ] [MainThread]: Setting up your profile.
+[0m20:27:24.935765 [info ] [MainThread]: Profile crypto_transformer written to /Users/rendyuiop/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m20:27:25.374890 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 128.97917, "process_in_blocks": "0", "process_kernel_time": 0.134282, "process_mem_max_rss": "110542848", "process_out_blocks": "0", "process_user_time": 0.593262}
+[0m20:27:25.376283 [debug] [MainThread]: Command `dbt init` succeeded at 20:27:25.376062 after 128.98 seconds
+[0m20:27:25.377538 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106921480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x103fe0b90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1064579b0>]}
+[0m20:27:25.378319 [debug] [MainThread]: Flushing usage events
+[0m20:27:27.418365 [debug] [MainThread]: An error was encountered while trying to flush usage events

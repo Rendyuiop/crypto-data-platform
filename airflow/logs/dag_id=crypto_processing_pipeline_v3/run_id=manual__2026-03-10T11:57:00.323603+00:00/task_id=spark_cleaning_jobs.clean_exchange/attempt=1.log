@@ -1,0 +1,106 @@
+[2026-03-10T11:57:01.951+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange manual__2026-03-10T11:57:00.323603+00:00 [queued]>
+[2026-03-10T11:57:01.959+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange manual__2026-03-10T11:57:00.323603+00:00 [queued]>
+[2026-03-10T11:57:01.959+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-03-10T11:57:01.965+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): spark_cleaning_jobs.clean_exchange> on 2026-03-10 11:57:00.323603+00:00
+[2026-03-10T11:57:01.969+0000] {standard_task_runner.py:57} INFO - Started process 720 to run task
+[2026-03-10T11:57:01.970+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'crypto_processing_pipeline_v3', 'spark_cleaning_jobs.clean_exchange', 'manual__2026-03-10T11:57:00.323603+00:00', '--job-id', '109', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline.py', '--cfg-path', '/tmp/tmpw6wx_9sx']
+[2026-03-10T11:57:01.972+0000] {standard_task_runner.py:85} INFO - Job 109: Subtask spark_cleaning_jobs.clean_exchange
+[2026-03-10T11:57:02.010+0000] {task_command.py:415} INFO - Running <TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange manual__2026-03-10T11:57:00.323603+00:00 [running]> on host 63f42770abeb
+[2026-03-10T11:57:02.068+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rendy' AIRFLOW_CTX_DAG_ID='crypto_processing_pipeline_v3' AIRFLOW_CTX_TASK_ID='spark_cleaning_jobs.clean_exchange' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T11:57:00.323603+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-10T11:57:00.323603+00:00'
+[2026-03-10T11:57:02.069+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-03-10T11:57:02.070+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'export DOCKER_API_VERSION=1.44 && docker exec spark_master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 /opt/spark/jobs/spark_jobs/clean_exchange_rate.py']
+[2026-03-10T11:57:02.075+0000] {subprocess.py:86} INFO - Output:
+[2026-03-10T11:57:03.410+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-03-10T11:57:03.481+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /root/.ivy2/cache
+[2026-03-10T11:57:03.482+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /root/.ivy2/jars
+[2026-03-10T11:57:03.483+0000] {subprocess.py:93} INFO - org.apache.hadoop#hadoop-aws added as a dependency
+[2026-03-10T11:57:03.483+0000] {subprocess.py:93} INFO - com.amazonaws#aws-java-sdk-bundle added as a dependency
+[2026-03-10T11:57:03.483+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-dedba57e-5138-4fe5-8c45-f21c71417ae8;1.0
+[2026-03-10T11:57:03.484+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-03-10T11:57:05.668+0000] {subprocess.py:93} INFO - 	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+[2026-03-10T11:57:08.277+0000] {subprocess.py:93} INFO - 	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+[2026-03-10T11:57:08.321+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar ...
+[2026-03-10T11:57:09.149+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] org.apache.hadoop#hadoop-aws;3.3.4!hadoop-aws.jar (866ms)
+[2026-03-10T11:57:09.191+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/org/wildfly/openssl/wildfly-openssl/1.0.7.Final/wildfly-openssl-1.0.7.Final.jar ...
+[2026-03-10T11:57:09.528+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] org.wildfly.openssl#wildfly-openssl;1.0.7.Final!wildfly-openssl.jar (377ms)
+[2026-03-10T11:57:09.530+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 4796ms :: artifacts dl 1249ms
+[2026-03-10T11:57:09.530+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-03-10T11:57:09.531+0000] {subprocess.py:93} INFO - 	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+[2026-03-10T11:57:09.531+0000] {subprocess.py:93} INFO - 	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-03-10T11:57:09.531+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T11:57:09.532+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-03-10T11:57:09.532+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-03-10T11:57:09.533+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T11:57:09.533+0000] {subprocess.py:93} INFO - 	|      default     |   3   |   2   |   2   |   0   ||   2   |   2   |
+[2026-03-10T11:57:09.533+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T11:57:09.534+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.534+0000] {subprocess.py:93} INFO - :: problems summary ::
+[2026-03-10T11:57:09.535+0000] {subprocess.py:93} INFO - :::: WARNINGS
+[2026-03-10T11:57:09.535+0000] {subprocess.py:93} INFO - 	problem while downloading module descriptor: https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-pom/1.12.262/aws-java-sdk-pom-1.12.262.pom: impossible to move part file to definitive one: /root/.ivy2/cache/com.amazonaws/aws-java-sdk-pom/ivy-1.12.262.xml.original.part -> /root/.ivy2/cache/com.amazonaws/aws-java-sdk-pom/ivy-1.12.262.xml.original (43ms)
+[2026-03-10T11:57:09.535+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.536+0000] {subprocess.py:93} INFO - 	io problem while parsing ivy file: https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.pom (java.io.IOException: Impossible to load parent for file:/root/.ivy2/cache/com.amazonaws/aws-java-sdk-bundle/ivy-1.12.262.xml.original. Parent=com.amazonaws#aws-java-sdk-pom;1.12.262)
+[2026-03-10T11:57:09.536+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.536+0000] {subprocess.py:93} INFO - 		module not found: com.amazonaws#aws-java-sdk-bundle;1.12.262
+[2026-03-10T11:57:09.536+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 	==== local-m2-cache: tried
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 	  file:/root/.m2/repository/com/amazonaws/aws-java-sdk-pom/1.12.262/aws-java-sdk-pom-1.12.262.pom
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 	  -- artifact com.amazonaws#aws-java-sdk-pom;1.12.262!aws-java-sdk-pom.jar:
+[2026-03-10T11:57:09.537+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.538+0000] {subprocess.py:93} INFO - 	  file:/root/.m2/repository/com/amazonaws/aws-java-sdk-pom/1.12.262/aws-java-sdk-pom-1.12.262.jar
+[2026-03-10T11:57:09.538+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.539+0000] {subprocess.py:93} INFO - 	==== local-ivy-cache: tried
+[2026-03-10T11:57:09.539+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.539+0000] {subprocess.py:93} INFO - 	  /root/.ivy2/local/com.amazonaws/aws-java-sdk-pom/1.12.262/ivys/ivy.xml
+[2026-03-10T11:57:09.540+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.540+0000] {subprocess.py:93} INFO - 	  -- artifact com.amazonaws#aws-java-sdk-pom;1.12.262!aws-java-sdk-pom.jar:
+[2026-03-10T11:57:09.541+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.542+0000] {subprocess.py:93} INFO - 	  /root/.ivy2/local/com.amazonaws/aws-java-sdk-pom/1.12.262/jars/aws-java-sdk-pom.jar
+[2026-03-10T11:57:09.542+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.543+0000] {subprocess.py:93} INFO - 	==== central: tried
+[2026-03-10T11:57:09.543+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.544+0000] {subprocess.py:93} INFO - 	  https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-pom/1.12.262/aws-java-sdk-pom-1.12.262.pom
+[2026-03-10T11:57:09.546+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.546+0000] {subprocess.py:93} INFO - 	==== spark-packages: tried
+[2026-03-10T11:57:09.547+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.547+0000] {subprocess.py:93} INFO - 	  https://repos.spark-packages.org/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.pom
+[2026-03-10T11:57:09.547+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.547+0000] {subprocess.py:93} INFO - 	  -- artifact com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar:
+[2026-03-10T11:57:09.548+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.548+0000] {subprocess.py:93} INFO - 	  https://repos.spark-packages.org/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+[2026-03-10T11:57:09.548+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.549+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T11:57:09.549+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.549+0000] {subprocess.py:93} INFO - 		::          UNRESOLVED DEPENDENCIES         ::
+[2026-03-10T11:57:09.550+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.550+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T11:57:09.551+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.551+0000] {subprocess.py:93} INFO - 		:: com.amazonaws#aws-java-sdk-bundle;1.12.262: not found
+[2026-03-10T11:57:09.551+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.551+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T11:57:09.551+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.552+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.552+0000] {subprocess.py:93} INFO - 
+[2026-03-10T11:57:09.552+0000] {subprocess.py:93} INFO - :: USE VERBOSE OR DEBUG MESSAGE LEVEL FOR MORE DETAILS
+[2026-03-10T11:57:09.552+0000] {subprocess.py:93} INFO - Exception in thread "main" java.lang.RuntimeException: [unresolved dependency: com.amazonaws#aws-java-sdk-bundle;1.12.262: not found]
+[2026-03-10T11:57:09.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmitUtils$.resolveMavenCoordinates(SparkSubmit.scala:1537)
+[2026-03-10T11:57:09.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.DependencyUtils$.resolveMavenDependencies(DependencyUtils.scala:185)
+[2026-03-10T11:57:09.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:334)
+[2026-03-10T11:57:09.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+[2026-03-10T11:57:09.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+[2026-03-10T11:57:09.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+[2026-03-10T11:57:09.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+[2026-03-10T11:57:09.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+[2026-03-10T11:57:09.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+[2026-03-10T11:57:09.555+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+[2026-03-10T11:57:09.570+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-03-10T11:57:09.586+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-03-10T11:57:09.589+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=crypto_processing_pipeline_v3, task_id=spark_cleaning_jobs.clean_exchange, execution_date=20260310T115700, start_date=20260310T115701, end_date=20260310T115709
+[2026-03-10T11:57:09.598+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 109 for task spark_cleaning_jobs.clean_exchange (Bash command failed. The command returned a non-zero exit code 1.; 720)
+[2026-03-10T11:57:09.630+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-03-10T11:57:09.646+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

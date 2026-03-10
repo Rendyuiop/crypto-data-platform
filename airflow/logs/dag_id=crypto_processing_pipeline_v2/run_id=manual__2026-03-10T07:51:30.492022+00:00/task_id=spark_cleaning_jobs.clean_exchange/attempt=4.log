@@ -1,0 +1,23 @@
+[2026-03-10T07:58:55.123+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v2.spark_cleaning_jobs.clean_exchange manual__2026-03-10T07:51:30.492022+00:00 [queued]>
+[2026-03-10T07:58:55.126+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v2.spark_cleaning_jobs.clean_exchange manual__2026-03-10T07:51:30.492022+00:00 [queued]>
+[2026-03-10T07:58:55.126+0000] {taskinstance.py:1359} INFO - Starting attempt 4 of 5
+[2026-03-10T07:58:55.130+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): spark_cleaning_jobs.clean_exchange> on 2026-03-10 07:51:30.492022+00:00
+[2026-03-10T07:58:55.131+0000] {standard_task_runner.py:57} INFO - Started process 522 to run task
+[2026-03-10T07:58:55.133+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'crypto_processing_pipeline_v2', 'spark_cleaning_jobs.clean_exchange', 'manual__2026-03-10T07:51:30.492022+00:00', '--job-id', '69', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline.py', '--cfg-path', '/tmp/tmpmqa9w4y8']
+[2026-03-10T07:58:55.134+0000] {standard_task_runner.py:85} INFO - Job 69: Subtask spark_cleaning_jobs.clean_exchange
+[2026-03-10T07:58:55.156+0000] {task_command.py:415} INFO - Running <TaskInstance: crypto_processing_pipeline_v2.spark_cleaning_jobs.clean_exchange manual__2026-03-10T07:51:30.492022+00:00 [running]> on host 5cc6982168c2
+[2026-03-10T07:58:55.188+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rendy' AIRFLOW_CTX_DAG_ID='crypto_processing_pipeline_v2' AIRFLOW_CTX_TASK_ID='spark_cleaning_jobs.clean_exchange' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T07:51:30.492022+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-10T07:51:30.492022+00:00'
+[2026-03-10T07:58:55.188+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-03-10T07:58:55.189+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', '\n            export DOCKER_API_VERSION=1.44 &&             docker exec spark_master /opt/spark/bin/spark-submit             --master spark://spark-master:7077             --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262             /opt/spark/jobs/spark_jobs/clean_exchange_rate.py\n            ']
+[2026-03-10T07:58:55.192+0000] {subprocess.py:86} INFO - Output:
+[2026-03-10T07:58:55.206+0000] {subprocess.py:93} INFO - Error response from daemon: container 08d2bc47ef91746fcbb43bf8680b157e6c8f3f4dca183a3b13f6025f3f74b6dc is not running
+[2026-03-10T07:58:55.207+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-03-10T07:58:55.212+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-03-10T07:58:55.214+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=crypto_processing_pipeline_v2, task_id=spark_cleaning_jobs.clean_exchange, execution_date=20260310T075130, start_date=20260310T075855, end_date=20260310T075855
+[2026-03-10T07:58:55.218+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 69 for task spark_cleaning_jobs.clean_exchange (Bash command failed. The command returned a non-zero exit code 1.; 522)
+[2026-03-10T07:58:55.231+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-03-10T07:58:55.240+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

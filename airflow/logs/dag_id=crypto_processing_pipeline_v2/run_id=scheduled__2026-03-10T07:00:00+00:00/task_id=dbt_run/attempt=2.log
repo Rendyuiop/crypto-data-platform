@@ -1,0 +1,30 @@
+[2026-03-10T08:21:43.197+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v2.dbt_run scheduled__2026-03-10T07:00:00+00:00 [queued]>
+[2026-03-10T08:21:43.202+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v2.dbt_run scheduled__2026-03-10T07:00:00+00:00 [queued]>
+[2026-03-10T08:21:43.203+0000] {taskinstance.py:1359} INFO - Starting attempt 2 of 2
+[2026-03-10T08:21:43.209+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): dbt_run> on 2026-03-10 07:00:00+00:00
+[2026-03-10T08:21:43.211+0000] {standard_task_runner.py:57} INFO - Started process 953 to run task
+[2026-03-10T08:21:43.213+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'crypto_processing_pipeline_v2', 'dbt_run', 'scheduled__2026-03-10T07:00:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline.py', '--cfg-path', '/tmp/tmp918suor0']
+[2026-03-10T08:21:43.214+0000] {standard_task_runner.py:85} INFO - Job 84: Subtask dbt_run
+[2026-03-10T08:21:43.236+0000] {task_command.py:415} INFO - Running <TaskInstance: crypto_processing_pipeline_v2.dbt_run scheduled__2026-03-10T07:00:00+00:00 [running]> on host 5cc6982168c2
+[2026-03-10T08:21:43.271+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rendy' AIRFLOW_CTX_DAG_ID='crypto_processing_pipeline_v2' AIRFLOW_CTX_TASK_ID='dbt_run' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T07:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-10T07:00:00+00:00'
+[2026-03-10T08:21:43.272+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-03-10T08:21:43.272+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd /opt/airflow/dbt/crypto_transformer && dbt run']
+[2026-03-10T08:21:43.277+0000] {subprocess.py:86} INFO - Output:
+[2026-03-10T08:21:44.179+0000] {subprocess.py:93} INFO - [0m08:21:44  Running with dbt=1.9.0-b2
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO - [0m08:21:44  Encountered an error:
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO - Runtime Error
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO - 
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO -   dbt encountered an error while trying to read your profiles.yml file.
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO - 
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO -   The profiles.yml file at /opt/airflow/dbt/crypto_transformer/profiles.yml is empty
+[2026-03-10T08:21:44.181+0000] {subprocess.py:93} INFO - 
+[2026-03-10T08:21:45.924+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2026-03-10T08:21:45.934+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2026-03-10T08:21:45.937+0000] {taskinstance.py:1398} INFO - Marking task as FAILED. dag_id=crypto_processing_pipeline_v2, task_id=dbt_run, execution_date=20260310T070000, start_date=20260310T082143, end_date=20260310T082145
+[2026-03-10T08:21:45.947+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 84 for task dbt_run (Bash command failed. The command returned a non-zero exit code 2.; 953)
+[2026-03-10T08:21:45.991+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-03-10T08:21:46.003+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

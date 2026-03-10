@@ -1,0 +1,12 @@
+crypto_transformer:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: warehouse_db
+      user: rendy
+      password: password123
+      port: 5432
+      dbname: crypto_warehouse
+      schema: public
+      threads: 1
