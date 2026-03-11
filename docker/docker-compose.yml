@@ -210,6 +210,23 @@ services:
       - airflow
       - kafka-ui
       - spark-master
+      - grafana
+
+  # --- VISUALIZATION (Grafana Dashboard) ---
+  grafana:
+    image: grafana/grafana:latest
+    container_name: visualization_dash
+    environment:
+      - GF_SERVER_ROOT_URL=http://localhost/grafana/
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_SERVER_DOMAIN=localhost
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - crypto-network
+    depends_on:
+      - postgres
 
 networks:
   crypto-network:
@@ -218,3 +235,4 @@ networks:
 volumes:
   postgres_data:
   minio_data:
+  grafana_data:

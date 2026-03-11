@@ -43,7 +43,7 @@ try:
           .option("user", "rendy") \
           .option("password", "password123") \
           .option("driver", "org.postgresql.Driver") \
-          .mode("overwrite").save() 
+          .mode("append").save()
 
     send_to_db(df_c_clean, "silver_crypto_prices")
     send_to_db(df_r_clean, "silver_exchange_rates")

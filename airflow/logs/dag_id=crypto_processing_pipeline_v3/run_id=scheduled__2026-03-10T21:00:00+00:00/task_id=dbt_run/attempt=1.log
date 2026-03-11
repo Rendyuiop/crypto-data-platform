@@ -1,0 +1,36 @@
+[2026-03-10T22:01:00.655+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.dbt_run scheduled__2026-03-10T21:00:00+00:00 [queued]>
+[2026-03-10T22:01:00.658+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.dbt_run scheduled__2026-03-10T21:00:00+00:00 [queued]>
+[2026-03-10T22:01:00.658+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-03-10T22:01:00.662+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): dbt_run> on 2026-03-10 21:00:00+00:00
+[2026-03-10T22:01:00.664+0000] {standard_task_runner.py:57} INFO - Started process 7501 to run task
+[2026-03-10T22:01:00.665+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'crypto_processing_pipeline_v3', 'dbt_run', 'scheduled__2026-03-10T21:00:00+00:00', '--job-id', '174', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline.py', '--cfg-path', '/tmp/tmpc2kdzyu4']
+[2026-03-10T22:01:00.666+0000] {standard_task_runner.py:85} INFO - Job 174: Subtask dbt_run
+[2026-03-10T22:01:00.686+0000] {task_command.py:415} INFO - Running <TaskInstance: crypto_processing_pipeline_v3.dbt_run scheduled__2026-03-10T21:00:00+00:00 [running]> on host 63f42770abeb
+[2026-03-10T22:01:00.720+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rendy' AIRFLOW_CTX_DAG_ID='crypto_processing_pipeline_v3' AIRFLOW_CTX_TASK_ID='dbt_run' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T21:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-10T21:00:00+00:00'
+[2026-03-10T22:01:00.721+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-03-10T22:01:00.721+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd /opt/airflow/dbt/crypto_transformer && dbt run --profiles-dir .']
+[2026-03-10T22:01:00.724+0000] {subprocess.py:86} INFO - Output:
+[2026-03-10T22:01:01.476+0000] {subprocess.py:93} INFO - [0m22:01:01  Running with dbt=1.9.0-b2
+[2026-03-10T22:01:01.576+0000] {subprocess.py:93} INFO - [0m22:01:01  Registered adapter: postgres=1.8.2
+[2026-03-10T22:01:01.715+0000] {subprocess.py:93} INFO - [0m22:01:01  Found 4 models, 3 sources, 423 macros
+[2026-03-10T22:01:01.716+0000] {subprocess.py:93} INFO - [0m22:01:01
+[2026-03-10T22:01:01.716+0000] {subprocess.py:93} INFO - [0m22:01:01  Concurrency: 1 threads (target='dev')
+[2026-03-10T22:01:01.716+0000] {subprocess.py:93} INFO - [0m22:01:01
+[2026-03-10T22:01:01.778+0000] {subprocess.py:93} INFO - [0m22:01:01  1 of 4 START sql view model public.stg_crypto_prices ........................... [RUN]
+[2026-03-10T22:01:01.832+0000] {subprocess.py:93} INFO - [0m22:01:01  1 of 4 OK created sql view model public.stg_crypto_prices ...................... [[32mCREATE VIEW[0m in 0.05s]
+[2026-03-10T22:01:01.833+0000] {subprocess.py:93} INFO - [0m22:01:01  2 of 4 START sql view model public.stg_exchange_rates .......................... [RUN]
+[2026-03-10T22:01:01.853+0000] {subprocess.py:93} INFO - [0m22:01:01  2 of 4 OK created sql view model public.stg_exchange_rates ..................... [[32mCREATE VIEW[0m in 0.02s]
+[2026-03-10T22:01:01.853+0000] {subprocess.py:93} INFO - [0m22:01:01  3 of 4 START sql view model public.stg_news_articles ........................... [RUN]
+[2026-03-10T22:01:01.897+0000] {subprocess.py:93} INFO - [0m22:01:01  3 of 4 OK created sql view model public.stg_news_articles ...................... [[32mCREATE VIEW[0m in 0.04s]
+[2026-03-10T22:01:01.898+0000] {subprocess.py:93} INFO - [0m22:01:01  4 of 4 START sql table model public.gold_crypto_prices_idr ..................... [RUN]
+[2026-03-10T22:01:01.996+0000] {subprocess.py:93} INFO - [0m22:01:01  4 of 4 OK created sql table model public.gold_crypto_prices_idr ................ [[32mSELECT 41628[0m in 0.10s]
+[2026-03-10T22:01:02.002+0000] {subprocess.py:93} INFO - [0m22:01:02
+[2026-03-10T22:01:02.002+0000] {subprocess.py:93} INFO - [0m22:01:02  Finished running 1 table model, 3 view models in 0 hours 0 minutes and 0.29 seconds (0.29s).
+[2026-03-10T22:01:02.019+0000] {subprocess.py:93} INFO - [0m22:01:02
+[2026-03-10T22:01:02.019+0000] {subprocess.py:93} INFO - [0m22:01:02  [32mCompleted successfully[0m
+[2026-03-10T22:01:02.019+0000] {subprocess.py:93} INFO - [0m22:01:02
+[2026-03-10T22:01:02.019+0000] {subprocess.py:93} INFO - [0m22:01:02  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[2026-03-10T22:01:05.055+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-03-10T22:01:05.068+0000] {taskinstance.py:1398} INFO - Marking task as SUCCESS. dag_id=crypto_processing_pipeline_v3, task_id=dbt_run, execution_date=20260310T210000, start_date=20260310T220100, end_date=20260310T220105
+[2026-03-10T22:01:05.096+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-03-10T22:01:05.104+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -21,3 +21,61 @@
 [2026-03-10T12:00:03.026+0000] {subprocess.py:93} INFO - 	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
 [2026-03-10T12:00:03.066+0000] {subprocess.py:93} INFO - 	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
 [2026-03-10T12:00:03.368+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar ...
+[2026-03-10T12:08:04.347+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 190ms :: artifacts dl 481266ms
+[2026-03-10T12:08:04.351+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-03-10T12:08:04.351+0000] {subprocess.py:93} INFO - 	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+[2026-03-10T12:08:04.351+0000] {subprocess.py:93} INFO - 	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+[2026-03-10T12:08:04.352+0000] {subprocess.py:93} INFO - 	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-03-10T12:08:04.352+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T12:08:04.352+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-03-10T12:08:04.352+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-03-10T12:08:04.352+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T12:08:04.353+0000] {subprocess.py:93} INFO - 	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-03-10T12:08:04.353+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-10T12:08:04.357+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.358+0000] {subprocess.py:93} INFO - :: problems summary ::
+[2026-03-10T12:08:04.358+0000] {subprocess.py:93} INFO - :::: WARNINGS
+[2026-03-10T12:08:04.358+0000] {subprocess.py:93} INFO - 		[FAILED     ] com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar: Downloaded file size (0) doesn't match expected Content Length (280645251) for https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar. Please retry. (481254ms)
+[2026-03-10T12:08:04.358+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 		[FAILED     ] com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar: Downloaded file size (0) doesn't match expected Content Length (280645251) for https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar. Please retry. (481254ms)
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 	==== central: tried
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 	  https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+[2026-03-10T12:08:04.359+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 		::              FAILED DOWNLOADS            ::
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 		:: ^ see resolution messages for details  ^ ::
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.360+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T12:08:04.361+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.361+0000] {subprocess.py:93} INFO - 		:: com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar
+[2026-03-10T12:08:04.361+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - 		::::::::::::::::::::::::::::::::::::::::::::::
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - 
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - :: USE VERBOSE OR DEBUG MESSAGE LEVEL FOR MORE DETAILS
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - Exception in thread "main" java.lang.RuntimeException: [download failed: com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar]
+[2026-03-10T12:08:04.362+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmitUtils$.resolveMavenCoordinates(SparkSubmit.scala:1537)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.util.DependencyUtils$.resolveMavenDependencies(DependencyUtils.scala:185)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:334)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+[2026-03-10T12:08:04.363+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+[2026-03-10T12:08:04.364+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+[2026-03-10T12:08:04.364+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+[2026-03-10T12:08:04.364+0000] {subprocess.py:93} INFO - 	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+[2026-03-10T12:08:04.391+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-03-10T12:08:04.409+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-03-10T12:08:04.417+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=crypto_processing_pipeline_v3, task_id=spark_cleaning_jobs.clean_news, execution_date=20260310T110000, start_date=20260310T120001, end_date=20260310T120804
+[2026-03-10T12:08:04.428+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 112 for task spark_cleaning_jobs.clean_news (Bash command failed. The command returned a non-zero exit code 1.; 785)
+[2026-03-10T12:08:04.450+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-03-10T12:08:04.464+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

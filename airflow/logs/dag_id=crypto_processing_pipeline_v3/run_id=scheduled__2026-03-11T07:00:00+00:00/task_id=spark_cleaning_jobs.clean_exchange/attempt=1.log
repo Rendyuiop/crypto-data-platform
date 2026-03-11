@@ -1,0 +1,517 @@
+[2026-03-11T08:09:48.079+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange scheduled__2026-03-11T07:00:00+00:00 [queued]>
+[2026-03-11T08:09:48.093+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange scheduled__2026-03-11T07:00:00+00:00 [queued]>
+[2026-03-11T08:09:48.095+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-03-11T08:09:48.112+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): spark_cleaning_jobs.clean_exchange> on 2026-03-11 07:00:00+00:00
+[2026-03-11T08:09:48.116+0000] {standard_task_runner.py:57} INFO - Started process 8914 to run task
+[2026-03-11T08:09:48.119+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'crypto_processing_pipeline_v3', 'spark_cleaning_jobs.clean_exchange', 'scheduled__2026-03-11T07:00:00+00:00', '--job-id', '215', '--raw', '--subdir', 'DAGS_FOLDER/crypto_pipeline.py', '--cfg-path', '/tmp/tmpyzxugat0']
+[2026-03-11T08:09:48.121+0000] {standard_task_runner.py:85} INFO - Job 215: Subtask spark_cleaning_jobs.clean_exchange
+[2026-03-11T08:09:48.150+0000] {task_command.py:415} INFO - Running <TaskInstance: crypto_processing_pipeline_v3.spark_cleaning_jobs.clean_exchange scheduled__2026-03-11T07:00:00+00:00 [running]> on host 63f42770abeb
+[2026-03-11T08:09:48.203+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rendy' AIRFLOW_CTX_DAG_ID='crypto_processing_pipeline_v3' AIRFLOW_CTX_TASK_ID='spark_cleaning_jobs.clean_exchange' AIRFLOW_CTX_EXECUTION_DATE='2026-03-11T07:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-11T07:00:00+00:00'
+[2026-03-11T08:09:48.204+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-03-11T08:09:48.204+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'export DOCKER_API_VERSION=1.44 && docker exec spark_master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 /opt/spark/jobs/spark_jobs/clean_exchange_rate.py']
+[2026-03-11T08:09:48.209+0000] {subprocess.py:86} INFO - Output:
+[2026-03-11T08:09:49.336+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-03-11T08:09:49.398+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /root/.ivy2/cache
+[2026-03-11T08:09:49.399+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /root/.ivy2/jars
+[2026-03-11T08:09:49.409+0000] {subprocess.py:93} INFO - org.apache.hadoop#hadoop-aws added as a dependency
+[2026-03-11T08:09:49.410+0000] {subprocess.py:93} INFO - com.amazonaws#aws-java-sdk-bundle added as a dependency
+[2026-03-11T08:09:49.410+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-90a20ade-a7a1-485f-93f8-f34899dd95be;1.0
+[2026-03-11T08:09:49.410+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-03-11T08:09:49.504+0000] {subprocess.py:93} INFO - 	found org.apache.hadoop#hadoop-aws;3.3.4 in spark-list
+[2026-03-11T08:09:49.551+0000] {subprocess.py:93} INFO - 	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+[2026-03-11T08:09:49.577+0000] {subprocess.py:93} INFO - 	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+[2026-03-11T08:09:49.599+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 181ms :: artifacts dl 7ms
+[2026-03-11T08:09:49.599+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-03-11T08:09:49.599+0000] {subprocess.py:93} INFO - 	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+[2026-03-11T08:09:49.600+0000] {subprocess.py:93} INFO - 	org.apache.hadoop#hadoop-aws;3.3.4 from spark-list in [default]
+[2026-03-11T08:09:49.600+0000] {subprocess.py:93} INFO - 	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-03-11T08:09:49.600+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-11T08:09:49.600+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-03-11T08:09:49.600+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-03-11T08:09:49.601+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-11T08:09:49.601+0000] {subprocess.py:93} INFO - 	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-03-11T08:09:49.601+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-03-11T08:09:49.601+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-90a20ade-a7a1-485f-93f8-f34899dd95be
+[2026-03-11T08:09:49.602+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-03-11T08:09:49.604+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 3 already retrieved (0kB/2ms)
+[2026-03-11T08:09:49.769+0000] {subprocess.py:93} INFO - 26/03/11 08:09:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-03-11T08:09:50.256+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Running Spark version 3.5.0
+[2026-03-11T08:09:50.256+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: OS info Linux, 6.12.72-linuxkit, aarch64
+[2026-03-11T08:09:50.256+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Java version 11.0.20.1
+[2026-03-11T08:09:50.273+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceUtils: ==============================================================
+[2026-03-11T08:09:50.274+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-03-11T08:09:50.275+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceUtils: ==============================================================
+[2026-03-11T08:09:50.275+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Submitted application: ExchangeRateBronzeToSilver
+[2026-03-11T08:09:50.299+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-03-11T08:09:50.307+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceProfile: Limiting resource is cpu
+[2026-03-11T08:09:50.308+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-03-11T08:09:50.354+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SecurityManager: Changing view acls to: root
+[2026-03-11T08:09:50.354+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SecurityManager: Changing modify acls to: root
+[2026-03-11T08:09:50.355+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SecurityManager: Changing view acls groups to:
+[2026-03-11T08:09:50.355+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SecurityManager: Changing modify acls groups to:
+[2026-03-11T08:09:50.355+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+[2026-03-11T08:09:50.556+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO Utils: Successfully started service 'sparkDriver' on port 37849.
+[2026-03-11T08:09:50.574+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkEnv: Registering MapOutputTracker
+[2026-03-11T08:09:50.593+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkEnv: Registering BlockManagerMaster
+[2026-03-11T08:09:50.601+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-03-11T08:09:50.602+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-03-11T08:09:50.606+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-03-11T08:09:50.620+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1dd936af-758a-41d6-b5bf-208aec367419
+[2026-03-11T08:09:50.630+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-03-11T08:09:50.639+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-03-11T08:09:50.707+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-03-11T08:09:50.744+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+[2026-03-11T08:09:50.749+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+[2026-03-11T08:09:50.775+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://c45a50c7f6b3:37849/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1773216590249
+[2026-03-11T08:09:50.775+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Added JAR file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://c45a50c7f6b3:37849/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1773216590249
+[2026-03-11T08:09:50.776+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://c45a50c7f6b3:37849/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1773216590249
+[2026-03-11T08:09:50.777+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://c45a50c7f6b3:37849/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1773216590249
+[2026-03-11T08:09:50.778+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO Utils: Copying /root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-86d7afee-95f0-47c8-a5ab-99ea6297ee9a/userFiles-a122186e-c292-456b-b86f-18fa9f4dac94/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-03-11T08:09:50.787+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO SparkContext: Added file file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://c45a50c7f6b3:37849/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1773216590249
+[2026-03-11T08:09:50.788+0000] {subprocess.py:93} INFO - 26/03/11 08:09:50 INFO Utils: Copying /root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-86d7afee-95f0-47c8-a5ab-99ea6297ee9a/userFiles-a122186e-c292-456b-b86f-18fa9f4dac94/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-03-11T08:09:51.337+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO SparkContext: Added file file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://c45a50c7f6b3:37849/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1773216590249
+[2026-03-11T08:09:51.339+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO Utils: Copying /root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-86d7afee-95f0-47c8-a5ab-99ea6297ee9a/userFiles-a122186e-c292-456b-b86f-18fa9f4dac94/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-03-11T08:09:51.438+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-03-11T08:09:51.498+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.11:7077 after 29 ms (0 ms spent in bootstraps)
+[2026-03-11T08:09:51.610+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260311080951-0082
+[2026-03-11T08:09:51.621+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43243.
+[2026-03-11T08:09:51.622+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO NettyBlockTransferService: Server created on c45a50c7f6b3:43243
+[2026-03-11T08:09:51.623+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-03-11T08:09:51.631+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c45a50c7f6b3, 43243, None)
+[2026-03-11T08:09:51.635+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO BlockManagerMasterEndpoint: Registering block manager c45a50c7f6b3:43243 with 434.4 MiB RAM, BlockManagerId(driver, c45a50c7f6b3, 43243, None)
+[2026-03-11T08:09:51.637+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c45a50c7f6b3, 43243, None)
+[2026-03-11T08:09:51.637+0000] {subprocess.py:93} INFO - 26/03/11 08:09:51 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c45a50c7f6b3, 43243, None)
+[2026-03-11T08:09:52.281+0000] {subprocess.py:93} INFO - 26/03/11 08:09:52 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-03-11T08:09:52.716+0000] {subprocess.py:93} INFO - 🚀 Memproses data KURS (Multi-Currency) di MinIO...
+[2026-03-11T08:09:52.717+0000] {subprocess.py:93} INFO - 26/03/11 08:09:52 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-03-11T08:09:52.718+0000] {subprocess.py:93} INFO - 26/03/11 08:09:52 INFO SharedState: Warehouse path is 'file:/opt/spark/work-dir/spark-warehouse'.
+[2026-03-11T08:09:53.883+0000] {subprocess.py:93} INFO - 26/03/11 08:09:53 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-03-11T08:09:53.890+0000] {subprocess.py:93} INFO - 26/03/11 08:09:53 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+[2026-03-11T08:09:53.891+0000] {subprocess.py:93} INFO - 26/03/11 08:09:53 INFO MetricsSystemImpl: s3a-file-system metrics system started
+[2026-03-11T08:09:55.101+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO HadoopFSUtils: Listing leaf files and directories in parallel under 35 paths. The first several paths are: s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_062920.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_064441.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_074441.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_093409.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_110436.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_132633.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_152451.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_164145.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_174302.parquet, s3a://crypto-data-lake/raw/exchange_rates/2026/03/09/rate_184638.parquet.
+[2026-03-11T08:09:55.775+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO SparkContext: Starting job: parquet at <unknown>:0
+[2026-03-11T08:09:55.791+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO DAGScheduler: Got job 0 (parquet at <unknown>:0) with 35 output partitions
+[2026-03-11T08:09:55.791+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at <unknown>:0)
+[2026-03-11T08:09:55.792+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-11T08:09:55.794+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:09:55.805+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at <unknown>:0), which has no missing parents
+[2026-03-11T08:09:55.941+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 104.9 KiB, free 434.3 MiB)
+[2026-03-11T08:09:55.979+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 37.8 KiB, free 434.3 MiB)
+[2026-03-11T08:09:55.984+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on c45a50c7f6b3:43243 (size: 37.8 KiB, free: 434.4 MiB)
+[2026-03-11T08:09:55.996+0000] {subprocess.py:93} INFO - 26/03/11 08:09:55 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:09:56.028+0000] {subprocess.py:93} INFO - 26/03/11 08:09:56 INFO DAGScheduler: Submitting 35 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+[2026-03-11T08:09:56.028+0000] {subprocess.py:93} INFO - 26/03/11 08:09:56 INFO TaskSchedulerImpl: Adding task set 0.0 with 35 tasks resource profile 0
+[2026-03-11T08:10:11.048+0000] {subprocess.py:93} INFO - 26/03/11 08:10:11 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:30.795+0000] {subprocess.py:93} INFO - 26/03/11 08:22:30 INFO StandaloneAppClient$ClientEndpoint: Master removed worker worker-20260310081105-172.18.0.12-38773: Not receiving heartbeat for 60 seconds
+[2026-03-11T08:22:30.796+0000] {subprocess.py:93} INFO - 26/03/11 08:22:30 INFO StandaloneSchedulerBackend: Worker worker-20260310081105-172.18.0.12-38773 removed: Not receiving heartbeat for 60 seconds
+[2026-03-11T08:22:30.807+0000] {subprocess.py:93} INFO - 26/03/11 08:22:30 INFO TaskSchedulerImpl: Handle removed worker worker-20260310081105-172.18.0.12-38773: Not receiving heartbeat for 60 seconds
+[2026-03-11T08:22:30.822+0000] {subprocess.py:93} INFO - 26/03/11 08:22:30 INFO DAGScheduler: Shuffle files lost for worker worker-20260310081105-172.18.0.12-38773 on host 172.18.0.12
+[2026-03-11T08:22:40.205+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.208+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.209+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.210+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.211+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.212+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:40.213+0000] {subprocess.py:93} INFO - 26/03/11 08:22:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:41.051+0000] {subprocess.py:93} INFO - 26/03/11 08:22:41 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:22:56.049+0000] {subprocess.py:93} INFO - 26/03/11 08:22:56 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.378+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.383+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:35.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:35 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:41.046+0000] {subprocess.py:93} INFO - 26/03/11 08:42:41 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-03-11T08:42:50.715+0000] {subprocess.py:93} INFO - 26/03/11 08:42:50 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260311080951-0082/0 on worker-20260310081105-172.18.0.12-38773 (172.18.0.12:38773) with 1 core(s)
+[2026-03-11T08:42:50.731+0000] {subprocess.py:93} INFO - 26/03/11 08:42:50 INFO StandaloneSchedulerBackend: Granted executor ID app-20260311080951-0082/0 on hostPort 172.18.0.12:38773 with 1 core(s), 1024.0 MiB RAM
+[2026-03-11T08:42:50.825+0000] {subprocess.py:93} INFO - 26/03/11 08:42:50 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260311080951-0082/0 is now RUNNING
+[2026-03-11T08:42:52.588+0000] {subprocess.py:93} INFO - 26/03/11 08:42:52 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.12:45446) with ID 0,  ResourceProfileId 0
+[2026-03-11T08:42:52.625+0000] {subprocess.py:93} INFO - 26/03/11 08:42:52 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.12:43619 with 434.4 MiB RAM, BlockManagerId(0, 172.18.0.12, 43619, None)
+[2026-03-11T08:42:54.423+0000] {subprocess.py:93} INFO - 26/03/11 08:42:54 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.18.0.12, executor 0, partition 0, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:54.608+0000] {subprocess.py:93} INFO - 26/03/11 08:42:54 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.12:43619 (size: 37.8 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:55.401+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (172.18.0.12, executor 0, partition 1, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.420+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1023 ms on 172.18.0.12 (executor 0) (1/35)
+[2026-03-11T08:42:55.431+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (172.18.0.12, executor 0, partition 2, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.432+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 33 ms on 172.18.0.12 (executor 0) (2/35)
+[2026-03-11T08:42:55.460+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (172.18.0.12, executor 0, partition 3, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.461+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 30 ms on 172.18.0.12 (executor 0) (3/35)
+[2026-03-11T08:42:55.485+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (172.18.0.12, executor 0, partition 4, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.488+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 28 ms on 172.18.0.12 (executor 0) (4/35)
+[2026-03-11T08:42:55.520+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (172.18.0.12, executor 0, partition 5, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.521+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 37 ms on 172.18.0.12 (executor 0) (5/35)
+[2026-03-11T08:42:55.559+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (172.18.0.12, executor 0, partition 6, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.560+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 40 ms on 172.18.0.12 (executor 0) (6/35)
+[2026-03-11T08:42:55.581+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (172.18.0.12, executor 0, partition 7, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.582+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 25 ms on 172.18.0.12 (executor 0) (7/35)
+[2026-03-11T08:42:55.603+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (172.18.0.12, executor 0, partition 8, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.604+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 23 ms on 172.18.0.12 (executor 0) (8/35)
+[2026-03-11T08:42:55.618+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (172.18.0.12, executor 0, partition 9, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.619+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 17 ms on 172.18.0.12 (executor 0) (9/35)
+[2026-03-11T08:42:55.633+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (172.18.0.12, executor 0, partition 10, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.633+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 16 ms on 172.18.0.12 (executor 0) (10/35)
+[2026-03-11T08:42:55.643+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (172.18.0.12, executor 0, partition 11, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.644+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 13 ms on 172.18.0.12 (executor 0) (11/35)
+[2026-03-11T08:42:55.656+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (172.18.0.12, executor 0, partition 12, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.656+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 14 ms on 172.18.0.12 (executor 0) (12/35)
+[2026-03-11T08:42:55.666+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (172.18.0.12, executor 0, partition 13, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.666+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 11 ms on 172.18.0.12 (executor 0) (13/35)
+[2026-03-11T08:42:55.677+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (172.18.0.12, executor 0, partition 14, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.680+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 14 ms on 172.18.0.12 (executor 0) (14/35)
+[2026-03-11T08:42:55.699+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (172.18.0.12, executor 0, partition 15, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.700+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 23 ms on 172.18.0.12 (executor 0) (15/35)
+[2026-03-11T08:42:55.715+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (172.18.0.12, executor 0, partition 16, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.716+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 18 ms on 172.18.0.12 (executor 0) (16/35)
+[2026-03-11T08:42:55.729+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (172.18.0.12, executor 0, partition 17, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.729+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 15 ms on 172.18.0.12 (executor 0) (17/35)
+[2026-03-11T08:42:55.739+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (172.18.0.12, executor 0, partition 18, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.739+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 10 ms on 172.18.0.12 (executor 0) (18/35)
+[2026-03-11T08:42:55.750+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (172.18.0.12, executor 0, partition 19, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.751+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 13 ms on 172.18.0.12 (executor 0) (19/35)
+[2026-03-11T08:42:55.763+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (172.18.0.12, executor 0, partition 20, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.763+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 14 ms on 172.18.0.12 (executor 0) (20/35)
+[2026-03-11T08:42:55.774+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (172.18.0.12, executor 0, partition 21, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.775+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 14 ms on 172.18.0.12 (executor 0) (21/35)
+[2026-03-11T08:42:55.786+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (172.18.0.12, executor 0, partition 22, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.787+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 12 ms on 172.18.0.12 (executor 0) (22/35)
+[2026-03-11T08:42:55.800+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (172.18.0.12, executor 0, partition 23, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.800+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 22.0 in stage 0.0 (TID 22) in 14 ms on 172.18.0.12 (executor 0) (23/35)
+[2026-03-11T08:42:55.811+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (172.18.0.12, executor 0, partition 24, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.813+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 15 ms on 172.18.0.12 (executor 0) (24/35)
+[2026-03-11T08:42:55.830+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (172.18.0.12, executor 0, partition 25, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.831+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 18 ms on 172.18.0.12 (executor 0) (25/35)
+[2026-03-11T08:42:55.851+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 26) (172.18.0.12, executor 0, partition 26, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.851+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 23 ms on 172.18.0.12 (executor 0) (26/35)
+[2026-03-11T08:42:55.891+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 27) (172.18.0.12, executor 0, partition 27, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.893+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 26) in 41 ms on 172.18.0.12 (executor 0) (27/35)
+[2026-03-11T08:42:55.912+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 28) (172.18.0.12, executor 0, partition 28, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.913+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 27) in 24 ms on 172.18.0.12 (executor 0) (28/35)
+[2026-03-11T08:42:55.924+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 29) (172.18.0.12, executor 0, partition 29, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.925+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 28) in 15 ms on 172.18.0.12 (executor 0) (29/35)
+[2026-03-11T08:42:55.937+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 30) (172.18.0.12, executor 0, partition 30, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.938+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 29) in 14 ms on 172.18.0.12 (executor 0) (30/35)
+[2026-03-11T08:42:55.948+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 31) (172.18.0.12, executor 0, partition 31, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.949+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 30) in 11 ms on 172.18.0.12 (executor 0) (31/35)
+[2026-03-11T08:42:55.958+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 32) (172.18.0.12, executor 0, partition 32, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.959+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 31) in 12 ms on 172.18.0.12 (executor 0) (32/35)
+[2026-03-11T08:42:55.971+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 33) (172.18.0.12, executor 0, partition 33, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.973+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 32) in 14 ms on 172.18.0.12 (executor 0) (33/35)
+[2026-03-11T08:42:55.989+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 34) (172.18.0.12, executor 0, partition 34, PROCESS_LOCAL, 8538 bytes)
+[2026-03-11T08:42:55.990+0000] {subprocess.py:93} INFO - 26/03/11 08:42:55 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 33) in 20 ms on 172.18.0.12 (executor 0) (34/35)
+[2026-03-11T08:42:56.002+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 34) in 13 ms on 172.18.0.12 (executor 0) (35/35)
+[2026-03-11T08:42:56.003+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+[2026-03-11T08:42:56.003+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: ResultStage 0 (parquet at <unknown>:0) finished in 1980.165 s
+[2026-03-11T08:42:56.005+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-11T08:42:56.006+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+[2026-03-11T08:42:56.009+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Job 0 finished: parquet at <unknown>:0, took 81.742301 s
+[2026-03-11T08:42:56.022+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO InMemoryFileIndex: It took 82443 ms to list leaf files for 35 paths.
+[2026-03-11T08:42:56.148+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO SparkContext: Starting job: parquet at <unknown>:0
+[2026-03-11T08:42:56.151+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Got job 1 (parquet at <unknown>:0) with 1 output partitions
+[2026-03-11T08:42:56.151+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Final stage: ResultStage 1 (parquet at <unknown>:0)
+[2026-03-11T08:42:56.151+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-11T08:42:56.152+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:42:56.155+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO BlockManagerInfo: Removed broadcast_0_piece0 on c45a50c7f6b3:43243 in memory (size: 37.8 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:56.156+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[3] at parquet at <unknown>:0), which has no missing parents
+[2026-03-11T08:42:56.166+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 105.5 KiB, free 434.3 MiB)
+[2026-03-11T08:42:56.169+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 38.2 KiB, free 434.3 MiB)
+[2026-03-11T08:42:56.170+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on c45a50c7f6b3:43243 (size: 38.2 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:56.170+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 172.18.0.12:43619 in memory (size: 37.8 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:56.171+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:42:56.174+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[3] at parquet at <unknown>:0) (first 15 tasks are for partitions Vector(0))
+[2026-03-11T08:42:56.174+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+[2026-03-11T08:42:56.175+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 35) (172.18.0.12, executor 0, partition 0, PROCESS_LOCAL, 8479 bytes)
+[2026-03-11T08:42:56.192+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.12:43619 (size: 38.2 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:56.373+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 35) in 200 ms on 172.18.0.12 (executor 0) (1/1)
+[2026-03-11T08:42:56.374+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool
+[2026-03-11T08:42:56.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: ResultStage 1 (parquet at <unknown>:0) finished in 0.217 s
+[2026-03-11T08:42:56.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-11T08:42:56.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+[2026-03-11T08:42:56.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:56 INFO DAGScheduler: Job 1 finished: parquet at <unknown>:0, took 0.229277 s
+[2026-03-11T08:42:56.947+0000] {subprocess.py:93} INFO - 
+[2026-03-11T08:42:56.948+0000] {subprocess.py:93} INFO - ✨ PREVIEW DATA KURS MULTI-CURRENCY (WIB):
+[2026-03-11T08:42:57.166+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO FileSourceStrategy: Pushed Filters:
+[2026-03-11T08:42:57.167+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-03-11T08:42:57.254+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Removed broadcast_1_piece0 on c45a50c7f6b3:43243 in memory (size: 38.2 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:57.257+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 172.18.0.12:43619 in memory (size: 38.2 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:57.465+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO CodeGenerator: Code generated in 170.002083 ms
+[2026-03-11T08:42:57.476+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 205.7 KiB, free 434.2 MiB)
+[2026-03-11T08:42:57.482+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 36.0 KiB, free 434.2 MiB)
+[2026-03-11T08:42:57.483+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on c45a50c7f6b3:43243 (size: 36.0 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:57.483+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO SparkContext: Created broadcast 2 from showString at <unknown>:0
+[2026-03-11T08:42:57.491+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO FileSourceScanExec: Planning scan with bin packing, max size: 73456258 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-03-11T08:42:57.541+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Registering RDD 7 (showString at <unknown>:0) as input to shuffle 0
+[2026-03-11T08:42:57.544+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Got map stage job 2 (showString at <unknown>:0) with 2 output partitions
+[2026-03-11T08:42:57.544+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Final stage: ShuffleMapStage 2 (showString at <unknown>:0)
+[2026-03-11T08:42:57.544+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-11T08:42:57.544+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:42:57.545+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[7] at showString at <unknown>:0), which has no missing parents
+[2026-03-11T08:42:57.552+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 52.2 KiB, free 434.1 MiB)
+[2026-03-11T08:42:57.558+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 22.0 KiB, free 434.1 MiB)
+[2026-03-11T08:42:57.558+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on c45a50c7f6b3:43243 (size: 22.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:57.558+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:42:57.559+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[7] at showString at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-03-11T08:42:57.559+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO TaskSchedulerImpl: Adding task set 2.0 with 2 tasks resource profile 0
+[2026-03-11T08:42:57.562+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 36) (172.18.0.12, executor 0, partition 0, PROCESS_LOCAL, 11166 bytes)
+[2026-03-11T08:42:57.585+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 172.18.0.12:43619 (size: 22.0 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:57.945+0000] {subprocess.py:93} INFO - 26/03/11 08:42:57 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 172.18.0.12:43619 (size: 36.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:58.429+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 37) (172.18.0.12, executor 0, partition 1, PROCESS_LOCAL, 11037 bytes)
+[2026-03-11T08:42:58.438+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 36) in 876 ms on 172.18.0.12 (executor 0) (1/2)
+[2026-03-11T08:42:58.642+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 37) in 214 ms on 172.18.0.12 (executor 0) (2/2)
+[2026-03-11T08:42:58.643+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool
+[2026-03-11T08:42:58.643+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: ShuffleMapStage 2 (showString at <unknown>:0) finished in 1.095 s
+[2026-03-11T08:42:58.644+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: looking for newly runnable stages
+[2026-03-11T08:42:58.644+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: running: Set()
+[2026-03-11T08:42:58.644+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: waiting: Set()
+[2026-03-11T08:42:58.644+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: failed: Set()
+[2026-03-11T08:42:58.660+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO ShufflePartitionsUtil: For shuffle(0), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-03-11T08:42:58.686+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO CodeGenerator: Code generated in 11.183917 ms
+[2026-03-11T08:42:58.718+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO CodeGenerator: Code generated in 27.236708 ms
+[2026-03-11T08:42:58.752+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO SparkContext: Starting job: showString at <unknown>:0
+[2026-03-11T08:42:58.753+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Got job 3 (showString at <unknown>:0) with 1 output partitions
+[2026-03-11T08:42:58.753+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Final stage: ResultStage 4 (showString at <unknown>:0)
+[2026-03-11T08:42:58.754+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 3)
+[2026-03-11T08:42:58.754+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:42:58.754+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[11] at showString at <unknown>:0), which has no missing parents
+[2026-03-11T08:42:58.763+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 51.8 KiB, free 434.0 MiB)
+[2026-03-11T08:42:58.769+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 22.5 KiB, free 434.0 MiB)
+[2026-03-11T08:42:58.770+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on c45a50c7f6b3:43243 (size: 22.5 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:58.770+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:42:58.770+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[11] at showString at <unknown>:0) (first 15 tasks are for partitions Vector(0))
+[2026-03-11T08:42:58.771+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+[2026-03-11T08:42:58.775+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 38) (172.18.0.12, executor 0, partition 0, NODE_LOCAL, 8349 bytes)
+[2026-03-11T08:42:58.788+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 172.18.0.12:43619 (size: 22.5 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:58.831+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 172.18.0.12:45446
+[2026-03-11T08:42:58.898+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 38) in 125 ms on 172.18.0.12 (executor 0) (1/1)
+[2026-03-11T08:42:58.898+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSchedulerImpl: Removed TaskSet 4.0, whose tasks have all completed, from pool
+[2026-03-11T08:42:58.899+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: ResultStage 4 (showString at <unknown>:0) finished in 0.138 s
+[2026-03-11T08:42:58.899+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-11T08:42:58.899+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+[2026-03-11T08:42:58.900+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO DAGScheduler: Job 3 finished: showString at <unknown>:0, took 0.147601 s
+[2026-03-11T08:42:58.910+0000] {subprocess.py:93} INFO - 26/03/11 08:42:58 INFO CodeGenerator: Code generated in 6.521416 ms
+[2026-03-11T08:42:59.291+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO CodeGenerator: Code generated in 4.171666 ms
+[2026-03-11T08:42:59.296+0000] {subprocess.py:93} INFO - +-------------+-----------+------------+-------------------+
+[2026-03-11T08:42:59.296+0000] {subprocess.py:93} INFO - |from_currency|to_currency|rate        |waktu_wib          |
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - +-------------+-----------+------------+-------------------+
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - |USD          |EUR        |0.860127    |2026-03-11 13:09:36|
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - |USD          |IDR        |16880.441633|2026-03-11 13:09:36|
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - |USD          |SGD        |1.272969    |2026-03-11 13:09:36|
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - |USD          |EUR        |0.860127    |2026-03-11 08:27:29|
+[2026-03-11T08:42:59.297+0000] {subprocess.py:93} INFO - |USD          |IDR        |16880.441633|2026-03-11 08:27:29|
+[2026-03-11T08:42:59.298+0000] {subprocess.py:93} INFO - |USD          |SGD        |1.272969    |2026-03-11 08:27:29|
+[2026-03-11T08:42:59.298+0000] {subprocess.py:93} INFO - |USD          |EUR        |0.863309    |2026-03-11 04:18:50|
+[2026-03-11T08:42:59.298+0000] {subprocess.py:93} INFO - |USD          |IDR        |16931.728925|2026-03-11 04:18:50|
+[2026-03-11T08:42:59.298+0000] {subprocess.py:93} INFO - |USD          |SGD        |1.277086    |2026-03-11 04:18:50|
+[2026-03-11T08:42:59.298+0000] {subprocess.py:93} INFO - |USD          |EUR        |0.863309    |2026-03-11 03:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - |USD          |IDR        |16931.728925|2026-03-11 03:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - |USD          |SGD        |1.277086    |2026-03-11 03:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - |USD          |EUR        |0.863309    |2026-03-11 02:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - |USD          |IDR        |16931.728925|2026-03-11 02:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - |USD          |SGD        |1.277086    |2026-03-11 02:18:46|
+[2026-03-11T08:42:59.299+0000] {subprocess.py:93} INFO - +-------------+-----------+------------+-------------------+
+[2026-03-11T08:42:59.300+0000] {subprocess.py:93} INFO - only showing top 15 rows
+[2026-03-11T08:42:59.300+0000] {subprocess.py:93} INFO - 
+[2026-03-11T08:42:59.300+0000] {subprocess.py:93} INFO - 💾 Menyimpan data Kurs ke Silver Layer...
+[2026-03-11T08:42:59.329+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileSourceStrategy: Pushed Filters:
+[2026-03-11T08:42:59.330+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-03-11T08:42:59.330+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Removed broadcast_3_piece0 on c45a50c7f6b3:43243 in memory (size: 22.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.334+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 172.18.0.12:43619 in memory (size: 22.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.341+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Removed broadcast_4_piece0 on c45a50c7f6b3:43243 in memory (size: 22.5 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:59.343+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 172.18.0.12:43619 in memory (size: 22.5 KiB, free: 434.4 MiB)
+[2026-03-11T08:42:59.371+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 205.7 KiB, free 434.0 MiB)
+[2026-03-11T08:42:59.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 36.0 KiB, free 433.9 MiB)
+[2026-03-11T08:42:59.375+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on c45a50c7f6b3:43243 (size: 36.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.376+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SparkContext: Created broadcast 5 from parquet at <unknown>:0
+[2026-03-11T08:42:59.377+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileSourceScanExec: Planning scan with bin packing, max size: 73456258 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-03-11T08:42:59.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Registering RDD 15 (parquet at <unknown>:0) as input to shuffle 1
+[2026-03-11T08:42:59.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Got map stage job 4 (parquet at <unknown>:0) with 2 output partitions
+[2026-03-11T08:42:59.381+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (parquet at <unknown>:0)
+[2026-03-11T08:42:59.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-11T08:42:59.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:42:59.382+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Submitting ShuffleMapStage 5 (MapPartitionsRDD[15] at parquet at <unknown>:0), which has no missing parents
+[2026-03-11T08:42:59.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 52.2 KiB, free 433.9 MiB)
+[2026-03-11T08:42:59.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 22.0 KiB, free 433.9 MiB)
+[2026-03-11T08:42:59.384+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on c45a50c7f6b3:43243 (size: 22.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:42:59.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 5 (MapPartitionsRDD[15] at parquet at <unknown>:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-03-11T08:42:59.385+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSchedulerImpl: Adding task set 5.0 with 2 tasks resource profile 0
+[2026-03-11T08:42:59.386+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 39) (172.18.0.12, executor 0, partition 0, PROCESS_LOCAL, 11166 bytes)
+[2026-03-11T08:42:59.394+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 172.18.0.12:43619 (size: 22.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.420+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 172.18.0.12:43619 (size: 36.0 KiB, free: 434.3 MiB)
+[2026-03-11T08:42:59.594+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 40) (172.18.0.12, executor 0, partition 1, PROCESS_LOCAL, 11037 bytes)
+[2026-03-11T08:42:59.595+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 39) in 208 ms on 172.18.0.12 (executor 0) (1/2)
+[2026-03-11T08:42:59.741+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 40) in 148 ms on 172.18.0.12 (executor 0) (2/2)
+[2026-03-11T08:42:59.741+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool
+[2026-03-11T08:42:59.742+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: ShuffleMapStage 5 (parquet at <unknown>:0) finished in 0.359 s
+[2026-03-11T08:42:59.742+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: looking for newly runnable stages
+[2026-03-11T08:42:59.742+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: running: Set()
+[2026-03-11T08:42:59.742+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: waiting: Set()
+[2026-03-11T08:42:59.742+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: failed: Set()
+[2026-03-11T08:42:59.744+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO ShufflePartitionsUtil: For shuffle(1), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-03-11T08:42:59.834+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-03-11T08:42:59.842+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-03-11T08:42:59.867+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SparkContext: Starting job: parquet at <unknown>:0
+[2026-03-11T08:42:59.868+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Got job 5 (parquet at <unknown>:0) with 1 output partitions
+[2026-03-11T08:42:59.868+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Final stage: ResultStage 7 (parquet at <unknown>:0)
+[2026-03-11T08:42:59.868+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+[2026-03-11T08:42:59.869+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Missing parents: List()
+[2026-03-11T08:42:59.869+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[18] at parquet at <unknown>:0), which has no missing parents
+[2026-03-11T08:42:59.883+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 255.2 KiB, free 433.6 MiB)
+[2026-03-11T08:42:59.884+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 94.2 KiB, free 433.5 MiB)
+[2026-03-11T08:42:59.884+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on c45a50c7f6b3:43243 (size: 94.2 KiB, free: 434.2 MiB)
+[2026-03-11T08:42:59.885+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1580
+[2026-03-11T08:42:59.885+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[18] at parquet at <unknown>:0) (first 15 tasks are for partitions Vector(0))
+[2026-03-11T08:42:59.885+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+[2026-03-11T08:42:59.885+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 41) (172.18.0.12, executor 0, partition 0, NODE_LOCAL, 8349 bytes)
+[2026-03-11T08:42:59.891+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 172.18.0.12:43619 (size: 94.2 KiB, free: 434.2 MiB)
+[2026-03-11T08:42:59.908+0000] {subprocess.py:93} INFO - 26/03/11 08:42:59 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 172.18.0.12:45446
+[2026-03-11T08:43:00.221+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 41) in 334 ms on 172.18.0.12 (executor 0) (1/1)
+[2026-03-11T08:43:00.221+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool
+[2026-03-11T08:43:00.223+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO DAGScheduler: ResultStage 7 (parquet at <unknown>:0) finished in 0.351 s
+[2026-03-11T08:43:00.224+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-11T08:43:00.224+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
+[2026-03-11T08:43:00.225+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO DAGScheduler: Job 5 finished: parquet at <unknown>:0, took 0.357118 s
+[2026-03-11T08:43:00.226+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO FileFormatWriter: Start to commit write Job b445337b-2abb-4041-a0a5-9cc4287de3aa.
+[2026-03-11T08:43:00.295+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO FileFormatWriter: Write Job b445337b-2abb-4041-a0a5-9cc4287de3aa committed. Elapsed time: 68 ms.
+[2026-03-11T08:43:00.299+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO FileFormatWriter: Finished processing stats for write job b445337b-2abb-4041-a0a5-9cc4287de3aa.
+[2026-03-11T08:43:00.299+0000] {subprocess.py:93} INFO - ✅ Berhasil menyimpan semua mata uang ke: silver/exchange_rates/
+[2026-03-11T08:43:00.299+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-03-11T08:43:00.304+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO SparkUI: Stopped Spark web UI at http://c45a50c7f6b3:4041
+[2026-03-11T08:43:00.304+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO StandaloneSchedulerBackend: Shutting down all executors
+[2026-03-11T08:43:00.304+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+[2026-03-11T08:43:00.315+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-03-11T08:43:00.332+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO MemoryStore: MemoryStore cleared
+[2026-03-11T08:43:00.334+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO BlockManager: BlockManager stopped
+[2026-03-11T08:43:00.339+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-03-11T08:43:00.347+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-03-11T08:43:00.406+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO SparkContext: Successfully stopped SparkContext
+[2026-03-11T08:43:00.682+0000] {subprocess.py:93} INFO - 
+[2026-03-11T08:43:00.682+0000] {subprocess.py:93} INFO - 🛑 Spark Session Finished.
+[2026-03-11T08:43:00.709+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO ShutdownHookManager: Shutdown hook called
+[2026-03-11T08:43:00.709+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO ShutdownHookManager: Deleting directory /tmp/spark-86d7afee-95f0-47c8-a5ab-99ea6297ee9a/pyspark-73915d0b-01b6-4046-b427-3af78594a1c9
+[2026-03-11T08:43:00.712+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO ShutdownHookManager: Deleting directory /tmp/spark-a642ccdf-cdea-43cd-ad6c-e58fac603c6c
+[2026-03-11T08:43:00.714+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO ShutdownHookManager: Deleting directory /tmp/spark-86d7afee-95f0-47c8-a5ab-99ea6297ee9a
+[2026-03-11T08:43:00.720+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+[2026-03-11T08:43:00.721+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+[2026-03-11T08:43:00.721+0000] {subprocess.py:93} INFO - 26/03/11 08:43:00 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+[2026-03-11T08:43:00.784+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-03-11T08:43:00.834+0000] {taskinstance.py:1398} INFO - Marking task as SUCCESS. dag_id=crypto_processing_pipeline_v3, task_id=spark_cleaning_jobs.clean_exchange, execution_date=20260311T070000, start_date=20260311T080948, end_date=20260311T084300
+[2026-03-11T08:43:00.891+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-03-11T08:43:00.920+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check
